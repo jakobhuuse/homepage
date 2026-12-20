@@ -1,0 +1,29 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readPage } from './html.ts';
+
+test('production homepage shows the empty state and no drafts', () => {
+  const html = readPage('dist', '');
+  assert.match(html, /First projects coming soon\./);
+  assert.doesNotMatch(html, /Example: a write-up/);
+});
+
+test('drafts homepage lists the example write-up, all rows visible', () => {
+  const html = readPage('dist-drafts', '');
+  assert.match(html, /Example: a write-up without a demo/);
+  assert.match(html, /href="\/projects\/example-writeup\/"/);
+  assert.match(html, /Dec 2026/);
+  assert.doesNotMatch(html, /class="row"[^>]*hidden/);
+});
+
+test('no filter buttons when only one type is present', () => {
+  assert.doesNotMatch(readPage('dist-drafts', ''), /data-filter=/);
+});
+
+test('both homepages link the CV from the top bar', () => {
+  for (const out of ['dist', 'dist-drafts'] as const) {
+    const html = readPage(out, '');
+    assert.match(html, /href="\/cv\.pdf"/);
+    assert.match(html, /class="cv"/);
+  }
+});
