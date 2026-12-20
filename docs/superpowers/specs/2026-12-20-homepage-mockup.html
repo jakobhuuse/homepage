@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Homepage mockup v2: A's layout, dark palette</title>
+<style>
+  body { margin: 0; font-family: -apple-system, system-ui, sans-serif; background: #e9e9ec; color: #222; }
+  .intro { max-width: 1000px; margin: 0 auto; padding: 32px 24px 8px; }
+  .intro h1 { margin: 0 0 6px; font-size: 22px; }
+  .intro p { margin: 0; color: #555; }
+  .opt { max-width: 1000px; margin: 28px auto; padding: 0 24px; }
+  .opt > h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: #666; margin: 0 0 8px; }
+  .frame { border-radius: 10px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+  .note { font-size: 14px; color: #555; margin: 10px 0 0; }
+
+  .s { background: #0d1117; color: #c9d1d9; padding: 40px 64px 52px; line-height: 1.5; }
+  .s a { color: inherit; text-decoration: none; }
+  .s nav { display: flex; justify-content: space-between; font-size: 14px; color: #8b949e; }
+  .s nav b { color: #f0f6fc; }
+  .s nav span a { margin-left: 22px; }
+  .s nav span a.cv { color: #58a6ff; }
+  .s h3.hero { font-size: 36px; font-weight: 600; line-height: 1.2; color: #f0f6fc; margin: 52px 0 12px; max-width: 640px; letter-spacing: -.01em; }
+  .s .sub { color: #8b949e; max-width: 580px; margin: 0; }
+  .s .filters { font-size: 13px; margin: 44px 0 6px; color: #6e7681; }
+  .s .filters span { margin-right: 18px; }
+  .s .filters b { color: #f0f6fc; border-bottom: 2px solid #58a6ff; padding-bottom: 2px; font-weight: 500; }
+  .s .row { display: grid; grid-template-columns: 90px 1fr 130px; gap: 18px; padding: 18px 0; border-top: 1px solid #21262d; align-items: baseline; }
+  .s .row:hover { background: #161b22; }
+  .s .date { font-size: 13px; color: #6e7681; font-variant-numeric: tabular-nums; }
+  .s .row h4 { margin: 0 0 4px; font-size: 18px; font-weight: 500; color: #f0f6fc; }
+  .s .row p { margin: 0; font-size: 14px; color: #8b949e; }
+  .s .kind { font-size: 12px; text-align: right; color: #58a6ff; }
+  .s .kind.game { color: #7ee787; }
+  .s .kind.doc { color: #d2a8ff; }
+
+  /* project page */
+  .p .crumb { font-size: 13px; color: #6e7681; margin: 36px 0 0; }
+  .p h3 { font-size: 32px; color: #f0f6fc; margin: 8px 0 8px; font-weight: 600; }
+  .p .meta { font-size: 13px; color: #8b949e; }
+  .p .meta span { margin-right: 16px; }
+  .p .meta a { color: #58a6ff; }
+  .p .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #21262d; border: 1px solid #21262d; border-radius: 8px; overflow: hidden; margin: 24px 0; }
+  .p .facts div { background: #0d1117; padding: 12px 16px; }
+  .p .facts small { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #6e7681; }
+  .p .facts b { color: #f0f6fc; font-weight: 500; font-size: 15px; }
+  .p .demo { border: 1px solid #30363d; border-radius: 8px; height: 180px; display: flex; align-items: center; justify-content: center; color: #6e7681; font-family: ui-monospace, Menlo, monospace; font-size: 13px; background: #161b22; }
+  .p h5 { font-size: 18px; color: #f0f6fc; margin: 28px 0 6px; font-weight: 600; }
+  .p p.body { color: #c9d1d9; max-width: 640px; margin: 0; }
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Version 2: A's layout, B's dark palette</h1>
+  <p>Homepage first, then a project page, so you can see how a recruiter goes from the list to one project. Colour is used only to tell project types apart: blue for ML, green for games, purple for write-ups.</p>
+</div>
+
+<div class="opt">
+  <h2>Homepage</h2>
+  <div class="frame"><div class="s">
+    <nav><b>Your Name</b><span><a>Projects</a><a>About</a><a class="cv">CV (PDF)</a><a>GitHub</a><a>LinkedIn</a></span></nav>
+    <h3 class="hero">I build machine learning systems, and the occasional small game.</h3>
+    <p class="sub">MSc student / engineer based in …. Each project below has a short write-up and, where possible, a live demo that runs in your browser.</p>
+    <div class="filters"><span><b>All</b></span><span>ML</span><span>Games</span><span>Write-ups</span></div>
+    <div class="row"><span class="date">Mar 2027</span><div><h4>Sketch-to-digit classifier</h4><p>A small CNN that runs entirely in your browser. Draw a digit, watch it guess.</p></div><span class="kind">ML · live demo</span></div>
+    <div class="row"><span class="date">Feb 2027</span><div><h4>Snake, but the snake learns</h4><p>A reinforcement-learning agent you can play against.</p></div><span class="kind game">Game · ML</span></div>
+    <div class="row"><span class="date">Jan 2027</span><div><h4>What I learned fine-tuning a small language model</h4><p>Notes, charts and the mistakes along the way.</p></div><span class="kind doc">Write-up</span></div>
+  </div></div>
+</div>
+
+<div class="opt">
+  <h2>Project page</h2>
+  <div class="frame"><div class="s p">
+    <nav><b>Your Name</b><span><a>Projects</a><a>About</a><a class="cv">CV (PDF)</a><a>GitHub</a><a>LinkedIn</a></span></nav>
+    <div class="crumb">← All projects</div>
+    <h3>Sketch-to-digit classifier</h3>
+    <div class="meta"><span>March 2027</span><span>ML · live demo</span><span><a>Source on GitHub ↗</a></span></div>
+    <div class="facts">
+      <div><small>Problem</small><b>Handwritten digit recognition</b></div>
+      <div><small>Stack</small><b>PyTorch → ONNX → browser</b></div>
+      <div><small>Result</small><b>98.9% test accuracy, 1.2 MB model</b></div>
+    </div>
+    <div class="demo">[ live demo: draw here ]</div>
+    <h5>What I built</h5>
+    <p class="body">A short write-up: the problem, the approach, what worked and what didn't. A recruiter gets the gist from the three boxes above in seconds, and can read on if they're interested.</p>
+  </div></div>
+  <p class="note">The three "Problem / Stack / Result" boxes come from the project's header, so every project page has them in the same place.</p>
+</div>
+</body>
+</html>
