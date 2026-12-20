@@ -49,7 +49,16 @@ visitors download them, and Cloudflare Pages allows at most 25 MiB per file.
 ## Personal details
 
 Everything about you lives in `src/site.config.ts` (name, headline, intro, bio, links, email,
-site URL). Put your CV at `public/cv.pdf`.
+site URL).
+
+The CV on the site is a public web version: `cv/cv-web.typ`, with no phone number, postcode or
+reference contact details. After editing it, rebuild the PDF with:
+
+```sh
+typst compile cv/cv-web.typ public/cv.pdf
+```
+
+Keep the full CV (with references) outside this repository.
 
 ## Dependencies
 

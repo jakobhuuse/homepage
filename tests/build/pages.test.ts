@@ -16,7 +16,8 @@ test('drafts get no page in production', () => {
 
 test('about page shows the bio and the CV link', () => {
   const html = readPage('dist', 'about');
-  assert.ok(html.includes(SITE.bio.replace(/"/g, '&quot;')) || html.includes(SITE.bio));
+  const text = html.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  assert.ok(text.includes(SITE.bio), 'bio text appears on the About page');
   assert.match(html, /href="\/cv\.pdf"/);
 });
 

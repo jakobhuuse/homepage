@@ -4,14 +4,14 @@
  * until you replace it. Put your CV at public/cv.pdf.
  */
 export const SITE = {
-  name: 'TODO: Your Name',
-  headline: 'TODO: One sentence on what you build, e.g. "I build machine learning systems, and the occasional small game."',
-  intro: 'TODO: Two sentences about you. Each project below has a short write-up and, where possible, a live demo that runs in your browser.',
-  bio: 'TODO: A short bio for the About page.',
-  description: 'TODO: One line for search results and link previews.',
-  url: 'TODO: https://your-domain.example',
-  githubUrl: 'TODO: https://github.com/your-username',
-  linkedinUrl: 'TODO: https://www.linkedin.com/in/your-profile',
-  email: 'TODO: you@example.com',
+  name: 'Jakob Huuse',
+  headline: 'I build machine learning systems, and the occasional small game.',
+  intro: "Computer science student at NTNU, specializing in machine learning. Below are things I've built, each with a short write-up and, where possible, a live demo you can try in your browser.",
+  bio: "I'm studying computer science at the Norwegian University of Science and Technology (NTNU) in Trondheim, with a focus on machine learning. I like taking models out of notebooks and into real applications, and I make small browser games on the side.",
+  description: 'Machine learning projects and browser games by Jakob Huuse.',
+  url: 'https://huuse.dev',
+  githubUrl: 'https://github.com/jakobhuuse',
+  linkedinUrl: 'https://www.linkedin.com/in/jakob-huuse-3b3026243/',
+  email: 'jakob@huuse.dev',
   cvPath: '/cv.pdf',
 };
