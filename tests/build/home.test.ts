@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readPage } from './html.ts';
+import { SITE } from '../../src/site.config.ts';
 
 test('production homepage shows the empty state and no drafts', () => {
   const html = readPage('dist', '');
@@ -27,7 +28,7 @@ test('filter buttons appear only for types that are listed', () => {
 test('both homepages link the CV from the top bar', () => {
   for (const out of ['dist', 'dist-drafts'] as const) {
     const html = readPage(out, '');
-    assert.match(html, /href="\/cv\.pdf"/);
+    assert.ok(html.includes(`href="${SITE.cvPath}"`), 'CV link');
     assert.match(html, /class="cv"/);
   }
 });

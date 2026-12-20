@@ -6,7 +6,7 @@ These steps use your GitHub and Cloudflare accounts, so you do them yourself.
 
 1. Replace every `TODO` value in `src/site.config.ts`. Set `url` to the address the site will
    live at, e.g. `https://yourdomain.com` or `https://projects.yourdomain.com`.
-2. Add your CV as `public/cv.pdf`.
+2. Add your CV as `public/Jakob-Huuse-CV.pdf` (the name is set by `cvPath` in `src/site.config.ts`).
 3. Run `pnpm run build`. Repeat until it passes. It lists anything still missing.
 
 ## 2. Put the code on GitHub

@@ -10,7 +10,7 @@ deployed as static files to Cloudflare Pages. See `docs/DEPLOY.md` to publish it
 | `pnpm dev` | Runs the site at http://localhost:4321, **drafts included** |
 | `pnpm test` | Unit tests (helpers, schema, example game and model) |
 | `pnpm run test:build` | Builds the site twice (live and with drafts) and checks the HTML |
-| `pnpm run build` | The production build Cloudflare runs. Fails while `src/site.config.ts` has `TODO` values or `public/cv.pdf` is missing |
+| `pnpm run build` | The production build Cloudflare runs. Fails while `src/site.config.ts` has `TODO` values or the CV PDF is missing |
 
 ## Adding a project
 
@@ -51,14 +51,9 @@ visitors download them, and Cloudflare Pages allows at most 25 MiB per file.
 Everything about you lives in `src/site.config.ts` (name, headline, intro, bio, links, email,
 site URL).
 
-The CV on the site is a public web version: `cv/cv-web.typ`, with no phone number, postcode or
-reference contact details. After editing it, rebuild the PDF with:
-
-```sh
-typst compile cv/cv-web.typ public/cv.pdf
-```
-
-Keep the full CV (with references) outside this repository.
+The CV is built in a separate project. Copy the public web version (no phone number, postcode
+or reference contact details) to `public/Jakob-Huuse-CV.pdf`. The file name is set by `cvPath`
+in `src/site.config.ts`, and `pnpm run build` fails if the file is missing.
 
 ## Dependencies
 

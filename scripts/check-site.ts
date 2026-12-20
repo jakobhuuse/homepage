@@ -7,7 +7,7 @@ const problems = [
   ...findMissing(SITE, REQUIRED_FIELDS).map((key) => `Add "${key}" to src/site.config.ts (it is missing or empty)`),
   ...findPlaceholders(SITE).map((key) => `Fill in "${key}" in src/site.config.ts`),
 ];
-if (!existsSync(new URL('../public/cv.pdf', import.meta.url))) problems.push('Add your CV as public/cv.pdf');
+if (!existsSync(new URL(`../public${SITE.cvPath}`, import.meta.url))) problems.push(`Add your CV as public${SITE.cvPath}`);
 
 if (problems.length > 0) {
   for (const problem of problems) console.error(problem);

@@ -1,7 +1,7 @@
 /**
  * Your personal details, used across the whole site.
  * Anything starting with "TODO" blocks `pnpm run build` (and so the live deploy)
- * until you replace it. Put your CV at public/cv.pdf.
+ * until you replace it. Put your CV at public/Jakob-Huuse-CV.pdf (see cvPath).
  */
 export const SITE = {
   name: 'Jakob Huuse',
@@ -13,5 +13,5 @@ export const SITE = {
   githubUrl: 'https://github.com/jakobhuuse',
   linkedinUrl: 'https://www.linkedin.com/in/jakob-huuse-3b3026243/',
   email: 'jakob@huuse.dev',
-  cvPath: '/cv.pdf',
+  cvPath: '/Jakob-Huuse-CV.pdf',
 };
