@@ -23,8 +23,7 @@ never require editing code outside that project's folder.
 - **Keep the CV public-safe.** `public/Jakob-Huuse-CV.pdf` is built in a separate project. The
   web version has no phone number, postcode or reference contact details; never commit a version
   that does.
-- Don't perform steps that need Jakob's GitHub or Cloudflare login. Write them out instead
-  (see `docs/DEPLOY.md`).
+- Don't perform steps that need Jakob's GitHub or Cloudflare login. Write them out instead.
 - Commit or push only when asked.
 
 ## Commands
@@ -91,4 +90,5 @@ Dark, editorial, information first. Colour has one job: showing project type.
 Cloudflare Workers with static assets: every push to `main` runs `pnpm run build`, then
 `npx wrangler deploy`. `wrangler.jsonc` serves `dist/` with `404.html` for unknown pages. Without
 it, wrangler tries to reconfigure the project with the Cloudflare adapter, so keep it. Its
-`name` must match the Worker's name in the dashboard. Step-by-step: `docs/DEPLOY.md`.
+`name` must match the Worker's name in the dashboard. Details: the Deployment section of
+`README.md`.

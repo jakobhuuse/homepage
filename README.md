@@ -1,7 +1,7 @@
 # Homepage
 
 My portfolio site: ML projects and small browser games. Built with [Astro](https://astro.build),
-deployed as static files to Cloudflare (a Worker with static assets). See `docs/DEPLOY.md` to publish it.
+deployed as static files to Cloudflare (a Worker with static assets). Live at https://huuse.dev.
 
 ## Running it
 
@@ -54,6 +54,28 @@ site URL).
 The CV is built in a separate project. Copy the public web version (no phone number, postcode
 or reference contact details) to `public/Jakob-Huuse-CV.pdf`. The file name is set by `cvPath`
 in `src/site.config.ts`, and `pnpm run build` fails if the file is missing.
+
+The link-preview image is `public/og.png` (1200×630). To change it, edit `scripts/og-image.typ`
+and run `typst compile --ppi 72 scripts/og-image.typ public/og.png`.
+
+## Deployment
+
+Every push to `main` deploys automatically. Cloudflare builds and deploys the Worker `homepage`
+with these settings (Workers & Pages → `homepage` → Settings → Build):
+
+- Build command: `pnpm run build`
+- Deploy command: `npx wrangler deploy`
+
+`wrangler.jsonc` tells Cloudflare to serve the built `dist/` folder, with `404.html` for unknown
+pages. Keep it, and keep its `name` equal to the Worker's name in the dashboard. If a deploy log
+says "Configuring project for Astro" or installs packages, `wrangler.jsonc` is missing from the
+pushed code. `wrangler` only runs on Cloudflare's build machine; it isn't a dependency here.
+
+The domain is attached under the Worker's **Settings → Domains & Routes → Custom domain**. Keep
+`url` in `src/site.config.ts` equal to it, since link previews and canonical URLs use it.
+
+Publish at least one real project (no `draft: true`) before putting the link on the CV. Until
+then the homepage shows "First projects coming soon."
 
 ## Dependencies
 
