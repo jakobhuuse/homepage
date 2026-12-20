@@ -5,9 +5,9 @@
  */
 export const SITE = {
   name: 'Jakob Huuse',
-  headline: 'I build machine learning systems, and the occasional small game.',
-  intro: "Computer science student at NTNU, specializing in machine learning. Below are things I've built, each with a short write-up and, where possible, a live demo you can try in your browser.",
-  bio: "I'm studying computer science at the Norwegian University of Science and Technology (NTNU) in Trondheim, with a focus on machine learning. I like taking models out of notebooks and into real applications, and I make small browser games on the side.",
+  headline: 'Machine learning systems, and the occasional small game.',
+  intro: "I am a computer science student at NTNU, specializing in machine learning. Below are things I've built, each with a short write-up and, where possible, a live demo you can try in your browser.",
+  bio: "I'm studying computer science at the Norwegian University of Science and Technology (NTNU) in Trondheim, with a focus on artificial intelligence. I like taking models out of notebooks and into real applications, and I make small browser games on the side.",
   description: 'Machine learning projects and browser games by Jakob Huuse.',
   url: 'https://huuse.dev',
   githubUrl: 'https://github.com/jakobhuuse',

@@ -62,5 +62,6 @@ Keep the full CV (with references) outside this repository.
 
 ## Dependencies
 
-The site deliberately uses only `astro` and `@astrojs/mdx`. Adding a package (an ML runtime,
+The site deliberately uses only `astro` and `@astrojs/mdx`, plus `@types/node` (dev only, editor
+types for Node built-ins). Adding a package (an ML runtime,
 a game engine) is a deliberate decision. Prefer plain browser features where they're enough.
