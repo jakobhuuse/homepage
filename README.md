@@ -1,7 +1,7 @@
 # Homepage
 
 My portfolio site: ML projects and small browser games. Built with [Astro](https://astro.build),
-deployed as static files to Cloudflare Pages. See `docs/DEPLOY.md` to publish it.
+deployed as static files to Cloudflare (a Worker with static assets). See `docs/DEPLOY.md` to publish it.
 
 ## Running it
 
@@ -44,7 +44,7 @@ A missing or wrong field stops the build with a message naming it.
 
 A demo is an `.astro` component in the project folder. The project page places it between the
 fact boxes and the write-up, and its code only loads on that page. Keep model files small:
-visitors download them, and Cloudflare Pages allows at most 25 MiB per file.
+visitors download them, and Cloudflare allows at most 25 MiB per file.
 
 ## Personal details
 

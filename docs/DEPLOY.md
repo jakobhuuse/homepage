@@ -18,24 +18,31 @@ These steps use your GitHub and Cloudflare accounts, so you do them yourself.
    git push -u origin main
    ```
 
-## 3. Connect Cloudflare Pages
+## 3. Connect Cloudflare (Workers)
 
-1. In the Cloudflare dashboard: **Workers & Pages → Create → Pages → Connect to Git**.
-2. Pick the repository and use these settings:
-   - Production branch: `main`
-   - Framework preset: **Astro**
+The site is served as a Cloudflare Worker with static assets. `wrangler.jsonc` in this repository
+tells Cloudflare to serve the built `dist/` folder and to use `404.html` for unknown pages. Keep
+its `name` equal to the Worker's name in the dashboard (`homepage`).
+
+1. In the Cloudflare dashboard: **Workers & Pages → Create → Import a repository**, and pick
+   the repository.
+2. Settings:
    - Build command: `pnpm run build`
-   - Build output directory: `dist`
-   - Environment variable: `NODE_VERSION` = your local Node major version (run `node -v`, e.g. `26`)
-3. Click **Save and Deploy**. When it finishes, open the `*.pages.dev` address and check the site.
+   - Deploy command: `npx wrangler deploy`
+   - Root directory: leave empty
+3. Deploy. When it finishes, open the `*.workers.dev` address and check the site.
 
-From now on every push to `main` deploys automatically, and other branches get preview URLs.
+From now on every push to `main` deploys automatically.
+
+`wrangler` only runs on Cloudflare's build machine (through `npx`); it is not a dependency of
+this project. If the deploy log says it is "Configuring project for Astro" or installing
+packages, `wrangler.jsonc` is missing from the pushed code.
 
 ## 4. Attach your domain
 
-1. In the Pages project: **Custom domains → Set up a custom domain**.
-2. Enter the root domain or a subdomain (e.g. `projects.yourdomain.com`). Because the domain is
-   already on Cloudflare, it creates the DNS record for you.
+1. In the Worker: **Settings → Domains & Routes → Add → Custom domain**.
+2. Enter `huuse.dev` (or a subdomain). Because the domain is already on Cloudflare, it creates
+   the DNS record for you.
 3. Make sure `url` in `src/site.config.ts` matches, then push.
 
 ## 5. Before it goes on your CV
@@ -49,7 +56,8 @@ Cloudflare can take a direct upload of the built files:
 
 ```sh
 pnpm run build
-pnpm dlx wrangler pages deploy dist
+pnpm dlx wrangler deploy
 ```
 
-`wrangler` is Cloudflare's command-line tool and is a new dependency, so decide on it first.
+This uses the same `wrangler.jsonc`. `pnpm dlx` runs `wrangler` (Cloudflare's command-line tool)
+without adding it to the project, but it downloads it to your Mac, so decide on it first.
