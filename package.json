@@ -15,5 +15,6 @@
   "dependencies": {
     "@astrojs/mdx": "^8.2.0",
     "astro": "^7.5.2"
-  }
+  },
+  "packageManager": "pnpm@12.30.1"
 }
