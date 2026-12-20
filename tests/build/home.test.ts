@@ -16,8 +16,12 @@ test('drafts homepage lists the example write-up, all rows visible', () => {
   assert.doesNotMatch(html, /class="row"[^>]*hidden/);
 });
 
-test('no filter buttons when only one type is present', () => {
-  assert.doesNotMatch(readPage('dist-drafts', ''), /data-filter=/);
+test('filter buttons appear only for types that are listed', () => {
+  const html = readPage('dist-drafts', '');
+  const listed = new Set([...html.matchAll(/data-types="([^"]+)"/g)].flatMap((m) => m[1].split(' ')));
+  const filters = [...html.matchAll(/data-filter="([^"]+)"/g)].map((m) => m[1]).filter((f) => f !== 'all');
+  for (const f of filters) assert.ok(listed.has(f), `filter "${f}" has no listed project`);
+  assert.equal(filters.length, listed.size < 2 ? 0 : listed.size);
 });
 
 test('both homepages link the CV from the top bar', () => {
