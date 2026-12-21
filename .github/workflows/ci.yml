@@ -34,6 +34,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+          package-manager-cache: false # would need pnpm before it is installed
       # Same pnpm version as package.json's "packageManager" field.
       - run: npm install -g "$(node -p "require('./package.json').packageManager")"
       # Fails if pnpm-lock.yaml is out of date.
@@ -51,6 +52,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+          package-manager-cache: false # would need pnpm before it is installed
       - run: npm install -g "$(node -p "require('./package.json').packageManager")"
       - run: pnpm install --frozen-lockfile
       # The production build, including the check for missing site details and the CV.
@@ -84,6 +86,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+          package-manager-cache: false # would need pnpm before it is installed
       # Runs Cloudflare's wrangler on GitHub's machine only; it is not a project dependency.
       - name: Deploy to Cloudflare
         run: npx --yes wrangler@4 deploy
