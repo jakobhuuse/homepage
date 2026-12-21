@@ -99,13 +99,12 @@ main { padding-bottom: 64px; }
 .prose pre code { border: 0; padding: 0; background: none; }
 .prose img { max-width: 100%; height: auto; }
 
-/* About and 404 */
-.about { max-width: 680px; }
-.about h1 { font-size: 32px; font-weight: 600; margin: 52px 0 12px; }
-.about a { color: var(--ml); }
-.contact { padding-left: 18px; }
+/* 404 */
+.not-found { max-width: 680px; }
+.not-found h1 { font-size: 32px; font-weight: 600; margin: 52px 0 12px; }
+.not-found a { color: var(--ml); }
 
 @media (max-width: 640px) {
   .facts { grid-template-columns: 1fr; }
-  .project h1, .about h1 { font-size: 26px; }
+  .project h1, .not-found h1 { font-size: 26px; }
 }

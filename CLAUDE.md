@@ -85,8 +85,10 @@ Dark, editorial, information first. Colour has one job: showing project type.
 - Must work at 360 px wide with no horizontal scrolling (rows and fact boxes stack below 640 px).
 - Fixed copy: filters `All`, `ML`, `Games`, `Write-ups`; type labels `ML`, `Game`, `Write-up`
   joined with ` · ` (plus `live demo`); fact boxes `Problem`, `Stack`, `Result`; back link
-  `← All projects`; empty state `First projects coming soon.`; top bar `Projects`, `About`,
-  `CV (PDF)`, `GitHub`, `LinkedIn`.
+  `← All projects`; empty state `First projects coming soon.`; top bar `Projects`,
+  `CV (PDF)`, `GitHub`, `LinkedIn`, `Email`.
+- There is no About page: the homepage intro covers it. `public/_redirects` sends `/about/` home
+  (Cloudflare applies it; `pnpm dev` does not).
 - Link previews use `public/og.png` (1200×630), built from `scripts/og-image.typ` with
   `typst compile --ppi 72 scripts/og-image.typ public/og.png`.
 

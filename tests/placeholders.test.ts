@@ -26,6 +26,6 @@ test('findMissing returns nothing when every required key is filled', () => {
 test('every field the site uses is required', () => {
   assert.deepEqual(
     [...REQUIRED_FIELDS].sort(),
-    ['bio', 'cvPath', 'description', 'email', 'githubUrl', 'headline', 'intro', 'linkedinUrl', 'name', 'url'],
+    ['cvPath', 'description', 'email', 'githubUrl', 'headline', 'intro', 'linkedinUrl', 'name', 'url'],
   );
 });

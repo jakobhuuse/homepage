@@ -48,8 +48,8 @@ src/
 ├── layouts/            Shared page layout and metadata
 ├── lib/                Framework-free logic and the project schema
 ├── integrations/       Build step that removes unused assets
-├── pages/              Homepage, project pages, About and 404
-└── site.config.ts      Name, bio, links and other site details
+├── pages/              Homepage, project pages and 404
+└── site.config.ts      Name, intro, links and other site details
 scripts/                Build check, example model training, preview image
 tests/                  Unit tests, and checks on the built pages
 ```
