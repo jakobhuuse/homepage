@@ -97,7 +97,7 @@ pass, the **deploy** job uploads the built `dist/` with `npx wrangler@4 deploy`,
 `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets. Cloudflare's own Git builds are off.
 `wrangler.jsonc` serves `dist/` as static assets with `404.html` for unknown pages. Without it,
 wrangler tries to reconfigure the project with the Cloudflare adapter, so keep it. Its `name`
-must match the Worker's name in the dashboard, and its `routes` attach huuse.dev (keep
+must match the Worker's name in the dashboard, and its `routes` attach huuse.dev and www.huuse.dev (keep
 them equal to `url` in `src/site.config.ts`; a test checks this).
 
 - The API token comes from Cloudflare's "Edit Cloudflare Workers" template. If it expires or is
