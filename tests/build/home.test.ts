@@ -32,3 +32,12 @@ test('both homepages link the CV from the top bar', () => {
     assert.match(html, /class="cv"/);
   }
 });
+
+test('homepage shows the headline and intro, and the top bar has the email address', () => {
+  const html = readPage('dist', '');
+  const text = html.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  assert.ok(text.includes(SITE.headline), 'headline');
+  assert.ok(text.includes(SITE.intro), 'intro');
+  assert.ok(html.includes(`href="mailto:${SITE.email}"`), 'email link');
+  assert.doesNotMatch(html, /href="\/about/);
+});

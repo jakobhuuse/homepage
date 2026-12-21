@@ -10,7 +10,6 @@ export const REQUIRED_FIELDS = [
   'name',
   'headline',
   'intro',
-  'bio',
   'description',
   'url',
   'githubUrl',

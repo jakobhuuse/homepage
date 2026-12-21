@@ -14,11 +14,10 @@ test('drafts get no page in production', () => {
   assert.equal(exists('dist/projects/example-writeup/index.html'), false);
 });
 
-test('about page shows the bio and the CV link', () => {
-  const html = readPage('dist', 'about');
-  const text = html.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
-  assert.ok(text.includes(SITE.bio), 'bio text appears on the About page');
-  assert.ok(html.includes(`href="${SITE.cvPath}"`), 'CV link');
+test('the old About address redirects to the homepage', () => {
+  assert.equal(exists('dist/about/index.html'), false);
+  const rules = readFileSync(new URL('../../dist/_redirects', import.meta.url), 'utf8').trim().split('\n');
+  assert.deepEqual(rules, ['/about / 301', '/about/ / 301']);
 });
 
 test('404 page exists and links home', () => {

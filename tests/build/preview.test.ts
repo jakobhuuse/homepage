@@ -5,7 +5,7 @@ import { readPage } from './html.ts';
 import { SITE } from '../../src/site.config.ts';
 
 test('every page advertises the link-preview image with an absolute URL', () => {
-  for (const route of ['', 'about']) {
+  for (const route of ['']) {
     const html = readPage('dist', route);
     assert.ok(html.includes(`<meta property="og:image" content="${new URL('/og.png', SITE.url).href}"`), route);
     assert.match(html, /<meta name="twitter:card" content="summary_large_image"/);
