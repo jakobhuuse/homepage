@@ -97,5 +97,15 @@ pass, the **deploy** job uploads the built `dist/` with `npx wrangler@4 deploy`,
 `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets. Cloudflare's own Git builds are off.
 `wrangler.jsonc` serves `dist/` as static assets with `404.html` for unknown pages. Without it,
 wrangler tries to reconfigure the project with the Cloudflare adapter, so keep it. Its `name`
-must match the Worker's name in the dashboard, and its `routes` attach huuse.dev. Details: the
-README's Deployment section.
+must match the Worker's name in the dashboard, and its `routes` attach huuse.dev (keep
+them equal to `url` in `src/site.config.ts`; a test checks this).
+
+- The API token comes from Cloudflare's "Edit Cloudflare Workers" template. If it expires or is
+  revoked, the deploy job fails and the live site keeps the last good version.
+- To redeploy by hand, or recreate a deleted Worker: Actions → CI → Run workflow on `main`.
+- Cloudflare allows at most 25 MiB per file.
+
+## README
+
+`README.md` is for visitors to the repository (recruiters, other developers). Keep it about the
+project, in the third person. Notes only Jakob or Claude need belong in this file.
