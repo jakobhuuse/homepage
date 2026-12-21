@@ -1,107 +1,94 @@
-# Homepage
+# huuse.dev
 
-My portfolio site: ML projects and small browser games. Built with [Astro](https://astro.build),
-deployed as static files to Cloudflare (a Worker with static assets). Live at https://huuse.dev.
+[![CI](https://github.com/jakobhuuse/homepage/actions/workflows/ci.yml/badge.svg)](https://github.com/jakobhuuse/homepage/actions/workflows/ci.yml)
 
-## Running it
+The source of [huuse.dev](https://huuse.dev), Jakob Huuse's portfolio of machine learning projects
+and small browser games. Each project has a short write-up and, where possible, a live demo that
+runs entirely in the visitor's browser.
 
-| Command | What it does |
+## How it works
+
+The site is static, built with [Astro](https://astro.build), and needs no backend.
+
+- **Projects are self-contained folders.** Each one holds its write-up and any demo code. The
+  homepage, filters and project pages are generated from those folders.
+- **Demos load only where they're used.** A game or model ships with its own project page and
+  never slows down the rest of the site. Models run client-side.
+- **Mistakes fail the build.** Project metadata is validated against a schema, so a missing field
+  or demo file stops the build instead of producing a broken page.
+- **Few dependencies.** Astro and its MDX integration are the only runtime packages. The example
+  game and neural network are written in plain TypeScript.
+
+## Getting started
+
+Requires [Node.js](https://nodejs.org) 24 or newer and [pnpm](https://pnpm.io).
+
+```sh
+git clone https://github.com/jakobhuuse/homepage.git
+cd homepage
+pnpm install
+pnpm dev
+```
+
+The site runs at http://localhost:4321, including draft projects.
+
+| Command | Description |
 |---|---|
-| `pnpm dev` | Runs the site at http://localhost:4321, **drafts included** |
-| `pnpm test` | Unit tests (helpers, schema, example game and model) |
-| `pnpm run test:build` | Builds the site twice (live and with drafts) and checks the HTML |
-| `pnpm run build` | The production build Cloudflare runs. Fails while `src/site.config.ts` has `TODO` values or the CV PDF is missing |
+| `pnpm dev` | Start the development server |
+| `pnpm test` | Run the unit tests |
+| `pnpm run test:build` | Build the site with and without drafts, and check the generated pages |
+| `pnpm run build` | Create the production build in `dist/` |
+
+## Project structure
+
+```text
+src/
+├── content/projects/   One folder per project: write-up, demo and assets
+├── components/         Project list, fact boxes, labels and top bar
+├── layouts/            Shared page layout and metadata
+├── lib/                Framework-free logic and the project schema
+├── integrations/       Build step that removes unused assets
+├── pages/              Homepage, project pages, About and 404
+└── site.config.ts      Name, bio, links and other site details
+scripts/                Build check, example model training, preview image
+tests/                  Unit tests, and checks on the built pages
+```
 
 ## Adding a project
 
-1. Copy one of the example folders in `src/content/projects/`:
-   - `example-writeup`: text only
-   - `example-snake`: a game
-   - `example-ml-demo`: an ML model running in the browser
-2. Rename the folder. The name becomes the URL: `my-project/` → `/projects/my-project/`.
-3. Edit the header at the top of `index.mdx` (fields below) and write the text.
-4. Delete `draft: true` when it should appear on the live site.
+Create `src/content/projects/<name>/index.mdx`, and it is published at `/projects/<name>/`:
 
-Nothing else needs editing: the homepage, filters and project page pick it up on their own.
+```mdx
+---
+title: "Digit classifier"
+summary: "A small CNN that recognises handwritten digits in the browser."
+date: 2027-03-01
+types: [ml]
+problem: "Recognise handwritten digits"
+stack: "PyTorch, ONNX"
+result: "What came out of it"
+demo: Demo.astro
+---
 
-### Header fields
-
-| Field | Required | Meaning |
-|---|---|---|
-| `title` | yes | Project name |
-| `summary` | yes | One line, shown on the homepage |
-| `date` | yes | `2027-03-01`. The list is sorted newest first and shows the month |
-| `types` | yes | One or more of `ml`, `game`, `writeup`, e.g. `[game, ml]`. The first sets the label colour |
-| `problem`, `stack`, `result` | yes | The three fact boxes at the top of the project page |
-| `repo` | no | Link to the source code |
-| `tags` | no | A list of words, e.g. `[pytorch, cnn]` |
-| `demo` | no | File name of the demo component in the folder, e.g. `Demo.astro`. Adds "live demo" to the label |
-| `draft` | no | `true` hides it from the live site (it still shows in `pnpm dev`) |
-
-A missing or wrong field stops the build with a message naming it.
-
-### Demos
-
-A demo is an `.astro` component in the project folder. The project page places it between the
-fact boxes and the write-up, and its code only loads on that page. Keep model files small:
-visitors download them, and Cloudflare allows at most 25 MiB per file.
-
-## Personal details
-
-Everything about you lives in `src/site.config.ts` (name, headline, intro, bio, links, email,
-site URL).
-
-The CV is built in a separate project. Copy the public web version (no phone number, postcode
-or reference contact details) to `public/Jakob-Huuse-CV.pdf`. The file name is set by `cvPath`
-in `src/site.config.ts`, and `pnpm run build` fails if the file is missing.
-
-The link-preview image is `public/og.png` (1200×630). To change it, edit `scripts/og-image.typ`
-and run `typst compile --ppi 72 scripts/og-image.typ public/og.png`.
-
-## Tests, build and deploy (GitHub Actions)
-
-`.github/workflows/ci.yml` runs three jobs:
-
-| Job | Runs on | Does |
-|---|---|---|
-| **tests** | pull requests, pushes to `main`, Mondays | `pnpm test` and `pnpm run test:build` |
-| **build** | pull requests, pushes to `main`, Mondays | `pnpm run build` (the production build) |
-| **deploy** | pushes to `main`, after **tests** and **build** pass | uploads `dist/` to Cloudflare with `wrangler deploy` |
-
-`main` is protected: changes go in through a pull request, which can only merge once **tests**
-and **build** pass. Merging deploys the site. GitHub emails you when any job fails, including the
-Monday run (Settings → Notifications → Actions). To add a project:
-
-```sh
-git switch -c my-project
-# ...write it, commit...
-git push -u origin my-project
+The write-up, in Markdown.
 ```
 
-Then open a pull request on GitHub, wait for the green checks, and merge. You can also redeploy
-by hand: Actions → CI → Run workflow on `main`.
+| Field | Required | Description |
+|---|---|---|
+| `title`, `summary` | Yes | Shown on the homepage and the project page |
+| `date` | Yes | `YYYY-MM-DD`; projects are listed newest first |
+| `types` | Yes | One or more of `ml`, `game` and `writeup` |
+| `problem`, `stack`, `result` | Yes | The key facts at the top of the project page |
+| `demo` | No | An `.astro` component in the same folder, shown above the write-up |
+| `repo` | No | Link to the project's source code |
+| `tags` | No | List of keywords |
+| `draft` | No | `true` keeps the project off the live site |
 
-## Deployment
+Three drafts serve as templates: `example-writeup` (text only), `example-snake` (a canvas game)
+and `example-ml-demo` (a neural network running in the browser).
 
-The site is a Cloudflare Worker named `homepage` that serves static files. GitHub Actions deploys
-it (the **deploy** job). Cloudflare's own Git builds are switched off, so nothing deploys twice.
+## Testing and deployment
 
-- `wrangler.jsonc` tells Cloudflare to serve `dist/`, with `404.html` for unknown pages. Keep it,
-  and keep its `name` equal to the Worker's name in the dashboard.
-- The deploy job needs two repository secrets (Settings → Secrets and variables → Actions):
-  `CLOUDFLARE_API_TOKEN` (a Cloudflare API token from the "Edit Cloudflare Workers" template) and
-  `CLOUDFLARE_ACCOUNT_ID`. If the token expires or is revoked, the deploy job fails and you get an
-  email; the live site keeps the last good version.
-- `wrangler` runs on GitHub's machine through `npx`; it isn't a dependency of this project.
-- The domain is set by `routes` in `wrangler.jsonc`; each deploy attaches it and creates its DNS
-  record. Keep it equal to `url` in `src/site.config.ts` (a test checks this).
-- If the Worker is ever deleted, run the workflow by hand: the deploy recreates it.
-
-Publish at least one real project (no `draft: true`) before putting the link on the CV. Until
-then the homepage shows "First projects coming soon."
-
-## Dependencies
-
-The site deliberately uses only `astro` and `@astrojs/mdx`, plus `@types/node` (dev only, editor
-types for Node built-ins). Adding a package (an ML runtime,
-a game engine) is a deliberate decision. Prefer plain browser features where they're enough.
+[GitHub Actions](.github/workflows/ci.yml) runs the tests and the production build on every pull
+request, and both must pass before it can be merged. Merging to `main` deploys the site to
+[Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) as static assets.
