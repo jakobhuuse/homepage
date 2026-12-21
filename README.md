@@ -58,21 +58,44 @@ in `src/site.config.ts`, and `pnpm run build` fails if the file is missing.
 The link-preview image is `public/og.png` (1200×630). To change it, edit `scripts/og-image.typ`
 and run `typst compile --ppi 72 scripts/og-image.typ public/og.png`.
 
+## Tests, build and deploy (GitHub Actions)
+
+`.github/workflows/ci.yml` runs three jobs:
+
+| Job | Runs on | Does |
+|---|---|---|
+| **tests** | pull requests, pushes to `main`, Mondays | `pnpm test` and `pnpm run test:build` |
+| **build** | pull requests, pushes to `main`, Mondays | `pnpm run build` (the production build) |
+| **deploy** | pushes to `main`, after **tests** and **build** pass | uploads `dist/` to Cloudflare with `wrangler deploy` |
+
+`main` is protected: changes go in through a pull request, which can only merge once **tests**
+and **build** pass. Merging deploys the site. GitHub emails you when any job fails, including the
+Monday run (Settings → Notifications → Actions). To add a project:
+
+```sh
+git switch -c my-project
+# ...write it, commit...
+git push -u origin my-project
+```
+
+Then open a pull request on GitHub, wait for the green checks, and merge. You can also redeploy
+by hand: Actions → CI → Run workflow on `main`.
+
 ## Deployment
 
-Every push to `main` deploys automatically. Cloudflare builds and deploys the Worker `homepage`
-with these settings (Workers & Pages → `homepage` → Settings → Build):
+The site is a Cloudflare Worker named `homepage` that serves static files. GitHub Actions deploys
+it (the **deploy** job). Cloudflare's own Git builds are switched off, so nothing deploys twice.
 
-- Build command: `pnpm run build`
-- Deploy command: `npx wrangler deploy`
-
-`wrangler.jsonc` tells Cloudflare to serve the built `dist/` folder, with `404.html` for unknown
-pages. Keep it, and keep its `name` equal to the Worker's name in the dashboard. If a deploy log
-says "Configuring project for Astro" or installs packages, `wrangler.jsonc` is missing from the
-pushed code. `wrangler` only runs on Cloudflare's build machine; it isn't a dependency here.
-
-The domain is attached under the Worker's **Settings → Domains & Routes → Custom domain**. Keep
-`url` in `src/site.config.ts` equal to it, since link previews and canonical URLs use it.
+- `wrangler.jsonc` tells Cloudflare to serve `dist/`, with `404.html` for unknown pages. Keep it,
+  and keep its `name` equal to the Worker's name in the dashboard.
+- The deploy job needs two repository secrets (Settings → Secrets and variables → Actions):
+  `CLOUDFLARE_API_TOKEN` (a Cloudflare API token from the "Edit Cloudflare Workers" template) and
+  `CLOUDFLARE_ACCOUNT_ID`. If the token expires or is revoked, the deploy job fails and you get an
+  email; the live site keeps the last good version.
+- `wrangler` runs on GitHub's machine through `npx`; it isn't a dependency of this project.
+- The domain is set by `routes` in `wrangler.jsonc`; each deploy attaches it and creates its DNS
+  record. Keep it equal to `url` in `src/site.config.ts` (a test checks this).
+- If the Worker is ever deleted, run the workflow by hand: the deploy recreates it.
 
 Publish at least one real project (no `draft: true`) before putting the link on the CV. Until
 then the homepage shows "First projects coming soon."

@@ -25,6 +25,9 @@ never require editing code outside that project's folder.
   that does.
 - Don't perform steps that need Jakob's GitHub or Cloudflare login. Write them out instead.
 - Commit or push only when asked.
+- `main` is protected: work on a branch and open a pull request; the required **tests** and
+  **build** checks (`.github/workflows/ci.yml`) must pass before it can merge. Merging to `main`
+  deploys the site. Never push directly to `main`.
 
 ## Commands
 
@@ -87,8 +90,9 @@ Dark, editorial, information first. Colour has one job: showing project type.
 
 ## Deployment
 
-Cloudflare Workers with static assets: every push to `main` runs `pnpm run build`, then
-`npx wrangler deploy`. `wrangler.jsonc` serves `dist/` with `404.html` for unknown pages. Without
-it, wrangler tries to reconfigure the project with the Cloudflare adapter, so keep it. Its
-`name` must match the Worker's name in the dashboard. Details: the Deployment section of
-`README.md`.
+GitHub Actions deploys (`.github/workflows/ci.yml`): on `main`, after **tests** and **build**
+pass, the **deploy** job uploads the built `dist/` with `npx wrangler@4 deploy`, using the
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets. Cloudflare's own Git builds are off.
+`wrangler.jsonc` serves `dist/` as static assets with `404.html` for unknown pages. Without it,
+wrangler tries to reconfigure the project with the Cloudflare adapter, so keep it. Its `name`
+must match the Worker's name in the dashboard, and its `routes` attach huuse.dev. Details: the README's Deployment section.
