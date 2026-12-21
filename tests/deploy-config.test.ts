@@ -12,7 +12,11 @@ test('wrangler.jsonc serves the static build with the 404 page', () => {
   assert.equal(config.main, undefined, 'static site: no Worker script');
 });
 
-test('deploys attach the domain the site is configured for', () => {
+test('deploys attach the configured domain and its www address', () => {
   const config = JSON.parse(readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'));
-  assert.deepEqual(config.routes, [{ pattern: new URL(SITE.url).hostname, custom_domain: true }]);
+  const domain = new URL(SITE.url).hostname;
+  assert.deepEqual(config.routes, [
+    { pattern: domain, custom_domain: true },
+    { pattern: `www.${domain}`, custom_domain: true },
+  ]);
 });
