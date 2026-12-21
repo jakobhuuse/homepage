@@ -1,6 +1,6 @@
 # huuse.dev
 
-[![CI](https://github.com/jakobhuuse/homepage/actions/workflows/ci.yml/badge.svg)](https://github.com/jakobhuuse/homepage/actions/workflows/ci.yml)
+[![CI](https://github.com/jakobhuuse/huuse.dev/actions/workflows/ci.yml/badge.svg)](https://github.com/jakobhuuse/huuse.dev/actions/workflows/ci.yml)
 
 The source of [huuse.dev](https://huuse.dev), Jakob Huuse's portfolio of machine learning projects
 and small browser games. Each project has a short write-up and, where possible, a live demo that
@@ -24,8 +24,8 @@ The site is static, built with [Astro](https://astro.build), and needs no backen
 Requires [Node.js](https://nodejs.org) 24 or newer and [pnpm](https://pnpm.io).
 
 ```sh
-git clone https://github.com/jakobhuuse/homepage.git
-cd homepage
+git clone https://github.com/jakobhuuse/huuse.dev.git
+cd huuse.dev
 pnpm install
 pnpm dev
 ```
