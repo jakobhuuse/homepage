@@ -25,9 +25,11 @@ never require editing code outside that project's folder.
   that does.
 - Don't perform steps that need Jakob's GitHub or Cloudflare login. Write them out instead.
 - Commit or push only when asked.
-- `main` is protected: work on a branch and open a pull request; the required **tests** and
-  **build** checks (`.github/workflows/ci.yml`) must pass before it can merge. Merging to `main`
-  deploys the site. Never push directly to `main`.
+- **Make every change on a separate branch, never on `main`.** Merging to `main` deploys to
+  https://huuse.dev automatically, so anything merged is live within minutes. Before editing, run
+  `git branch --show-current`; if it says `main`, create a branch (`git switch -c <name>`).
+  Changes reach `main` only through a pull request, which GitHub blocks until the **tests** and
+  **build** checks (`.github/workflows/ci.yml`) pass. Jakob decides when to merge.
 
 ## Commands
 
@@ -95,4 +97,5 @@ pass, the **deploy** job uploads the built `dist/` with `npx wrangler@4 deploy`,
 `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets. Cloudflare's own Git builds are off.
 `wrangler.jsonc` serves `dist/` as static assets with `404.html` for unknown pages. Without it,
 wrangler tries to reconfigure the project with the Cloudflare adapter, so keep it. Its `name`
-must match the Worker's name in the dashboard, and its `routes` attach huuse.dev. Details: the README's Deployment section.
+must match the Worker's name in the dashboard, and its `routes` attach huuse.dev. Details: the
+README's Deployment section.
