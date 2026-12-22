@@ -1,12 +1,27 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
 import { readPage } from './html.ts';
 import { SITE } from '../../src/site.config.ts';
 
-test('production homepage shows the empty state and no drafts', () => {
+/** Folder names of the projects whose header doesn't mark them as drafts. */
+function publishedIds(): string[] {
+  const dir = new URL('../../src/content/projects/', import.meta.url);
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .filter((id) => {
+      const header = readFileSync(new URL(`${id}/index.mdx`, dir), 'utf8').split(/^---$/m)[1];
+      return !/^draft:\s*true\s*$/m.test(header);
+    });
+}
+
+test('production homepage lists every published project and no drafts', () => {
   const html = readPage('dist', '');
-  assert.match(html, /First projects coming soon\./);
-  assert.doesNotMatch(html, /Example: a write-up/);
+  const published = publishedIds();
+  const listed = [...html.matchAll(/href="\/projects\/([^"/]+)\/"/g)].map((m) => m[1]);
+  assert.deepEqual(listed.sort(), published.sort());
+  assert.equal(html.includes('First projects coming soon.'), published.length === 0, 'empty state only without projects');
 });
 
 test('drafts homepage lists the example write-up, all rows visible', () => {
