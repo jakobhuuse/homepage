@@ -10,7 +10,7 @@ export const SITE = {
   description: "Machine learning projects and browser games by Jakob Huuse",
   url: 'https://huuse.dev',
   githubUrl: 'https://github.com/jakobhuuse',
-  linkedinUrl: 'https://www.linkedin.com/in/jakob-huuse-3b3026243/',
+  linkedinUrl: 'https://www.linkedin.com/in/jakobhuuse/',
   email: 'jakob@huuse.dev',
   cvPath: '/Jakob-Huuse-CV-web.pdf',
 };
