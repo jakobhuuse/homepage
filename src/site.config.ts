@@ -6,8 +6,8 @@
 export const SITE = {
   name: 'Jakob Huuse',
   headline: "Hi, I'm Jakob. Welcome to my site!",
-  intro: "I'm a computer science student at NTNU in Trondheim, specializing in artificial intelligence. This is where I'll share what I build, with live demos you can try in your browser where possible.",
-  description: 'Machine learning projects and browser games by Jakob Huuse.',
+  intro: "I'm a computer science student at NTNU in Trondheim, specializing in artificial intelligence. I like making practical uses of machine learning, and sometimes make small browser games. This is where I'll share what I build, with live demos you can try in your browser where possible.",
+  description: "Machine learning projects and browser games by Jakob Huuse",
   url: 'https://huuse.dev',
   githubUrl: 'https://github.com/jakobhuuse',
   linkedinUrl: 'https://www.linkedin.com/in/jakob-huuse-3b3026243/',
