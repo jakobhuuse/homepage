@@ -20,7 +20,7 @@ never require editing code outside that project's folder.
 - **pnpm, not npm.** Node ≥ 24 (developed on 26).
 - **Static only** (`output: 'static'`). No server code, database, logins or Cloudflare adapter.
   Big models belong elsewhere (e.g. Hugging Face Spaces) and are linked or embedded.
-- **Keep the CV public-safe.** `public/Jakob-Huuse-CV.pdf` is built in a separate project. The
+- **Keep the CV public-safe.** `public/Jakob-Huuse-CV-web.pdf` is built in a separate project. The
   web version has no phone number, postcode or reference contact details; never commit a version
   that does.
 - Don't perform steps that need Jakob's GitHub or Cloudflare login. Write them out instead.

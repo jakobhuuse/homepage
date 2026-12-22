@@ -26,6 +26,6 @@ test('404 page exists and links home', () => {
 });
 
 test('the CV downloads with the owner\'s name in the file name', () => {
-  assert.equal(SITE.cvPath, '/Jakob-Huuse-CV.pdf');
+  assert.equal(SITE.cvPath, '/Jakob-Huuse-CV-web.pdf');
   assert.ok(exists(`dist${SITE.cvPath}`), 'CV file is in the build');
 });
