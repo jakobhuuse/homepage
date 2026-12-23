@@ -31,7 +31,7 @@ const isYolo = (view: { id: string }) => view.id.startsWith('yolo');
       <button type="button" data-view={v.id} aria-pressed={v.id === startView ? 'true' : 'false'}>{v.label}</button>
     ))}
   </div>
-  <div class="choices" role="group" aria-labelledby="viewer-yolo">
+  <div class="choices trained" role="group" aria-labelledby="viewer-yolo">
     <span id="viewer-yolo">YOLO26 trained on</span>
     {VIEWS.filter(isYolo).map((v) => (
       <button type="button" data-view={v.id} aria-pressed={v.id === startView ? 'true' : 'false'}>{v.label}</button>
@@ -53,6 +53,12 @@ const isYolo = (view: { id: string }) => view.id.startsWith('yolo');
   .choices button { min-height: 32px; padding: 4px 10px; background: none; border: 1px solid var(--border-strong); border-radius: 6px; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
   .choices button:hover { color: var(--heading); }
   .choices button[aria-pressed='true'] { color: var(--heading); border-color: var(--muted); background: var(--bg); }
+  /* Where the label and the options don't fit on one line, the label goes above them. */
+  @media (max-width: 500px) {
+    .choices + .trained { margin-top: 16px; }
+    .trained span { flex-basis: 100%; }
+    .trained button { flex: 1; padding: 4px 6px; white-space: nowrap; }
+  }
   /* The tallest photo sets the shape, so nothing below moves when the photo changes. */
   .frame { display: grid; place-items: center; aspect-ratio: 600 / 450; margin: 12px 0; background: var(--bg); }
   .frame img { display: block; width: 100%; height: auto; }
