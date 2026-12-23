@@ -11,9 +11,11 @@ test('the tab shows the project, if any, and then the domain', () => {
   assert.equal(titleOf(readPage('dist', 'projects/acdc')), 'ACDC: finding corrosion in inspection photos · huuse.dev');
 });
 
-test('shared links still carry the name', () => {
-  assert.match(readPage('dist', ''), /<meta property="og:title" content="Jakob Huuse">/);
-  assert.match(readPage('dist', 'projects/acdc'), /<meta property="og:title" content="ACDC: [^"]+ · Jakob Huuse">/);
+test('shared links show the same title as the tab', () => {
+  for (const route of ['', 'projects/acdc']) {
+    const html = readPage('dist', route);
+    assert.equal(html.match(/<meta property="og:title" content="([^"]*)">/)?.[1], titleOf(html));
+  }
 });
 
 test('every page links both icons, with addresses that change with their contents', () => {

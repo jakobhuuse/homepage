@@ -101,7 +101,7 @@ Dark, editorial, information first. Colour has two jobs: highlights and showing 
 - `public/icon.png` is a PNG copy of `public/favicon.svg` for older Safari versions and Home
   Screens. Rebuild it too: `typst compile --root . --ppi 72 scripts/icon.typ public/icon.png`.
 - Tab titles are `<project> · huuse.dev`, or `huuse.dev` on the homepage. Shared links (`og:title`)
-  use the name instead of the domain.
+  use the same title.
 
 ## Deployment
 
