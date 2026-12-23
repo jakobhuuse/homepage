@@ -50,6 +50,7 @@ h1, h2, h3, h4 { color: var(--heading); line-height: 1.25; }
 /* Top bar */
 .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding: 32px 0 0; font-size: 14px; color: var(--muted); }
 .topbar .name { color: var(--heading); font-weight: 600; text-decoration: none; }
+.topbar .logo { height: 22px; width: auto; margin-right: 9px; }
 .topbar nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
 .topbar nav a { text-decoration: none; }
 .topbar nav a:hover { color: var(--accent); }
