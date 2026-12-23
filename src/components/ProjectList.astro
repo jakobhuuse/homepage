@@ -27,7 +27,7 @@ const filters = filtersFor(projects.map((p) => p.data));
         <li class={`row row-${primaryType(data.types)}`} data-filters={[...data.types, ...(data.demo ? ['demo'] : [])].join(' ')}>
           <span class="date">{formatMonth(data.date)}</span>
           <div>
-            <h2><a href={`/projects/${id}/`}>{data.title}</a>{data.demo && <span class="demo-tag">Demo</span>}</h2>
+            <h2><a href={`/projects/${id}/`}>{data.title}</a>{data.demo && <>&nbsp;<span class="demo-tag">Demo</span></>}</h2>
             <p>{data.summary}</p>
           </div>
           <TypeLabel types={data.types} />

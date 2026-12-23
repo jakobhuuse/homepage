@@ -24,7 +24,8 @@
   --ml: var(--lavender-purple);
   --game: var(--emerald);
 
-  --content: 860px;
+  /* Including the 24px margins. Everything fills this column, so it also sets the line length. */
+  --content: 768px;
   color-scheme: dark;
 }
 
@@ -56,8 +57,8 @@ h1, h2, h3, h4 { color: var(--heading); line-height: 1.25; }
 .topbar nav a:hover { color: var(--accent); }
 
 /* Homepage hero */
-.hero h1 { font-size: 36px; font-weight: 600; letter-spacing: -0.01em; margin: 52px 0 12px; max-width: 640px; }
-.hero p { color: var(--muted); max-width: 580px; margin: 0; }
+.hero h1 { font-size: 36px; font-weight: 600; letter-spacing: -0.01em; margin: 52px 0 12px; }
+.hero p { color: var(--muted); margin: 0; }
 
 /* Filters */
 .filters { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 44px 0 6px; }
@@ -69,18 +70,37 @@ h1, h2, h3, h4 { color: var(--heading); line-height: 1.25; }
 .projects { list-style: none; margin: 0; padding: 0; }
 .filters + .projects { margin-top: 0; }
 .hero + .projects { margin-top: 44px; }
-.row { position: relative; display: grid; grid-template-columns: 90px 1fr 130px; gap: 18px; padding: 18px 0; border-top: 1px solid var(--border); align-items: baseline; }
+.row { position: relative; display: grid; grid-template-columns: 90px 1fr auto auto; gap: 18px; padding: 18px 0; border-top: 1px solid var(--border); align-items: baseline; }
 .row[hidden] { display: none; }
 .row .date { font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
 .row h2 { margin: 0 0 4px; font-size: 18px; font-weight: 500; }
 .row h2 a { text-decoration: none; }
-.row h2 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+/* Stretches the title link over the whole row and into the margins. It also carries the hover tint. */
+.row h2 a::after { content: ''; position: absolute; inset: 0 -12px; }
 .row p { margin: 0; font-size: 14px; color: var(--muted); }
 .row .kind { text-align: right; }
 /* The bar sits in the page margin, so dates line up with the text above. */
 .row::before { content: ''; position: absolute; top: 18px; left: -12px; bottom: 18px; width: 3px; border-radius: 2px; }
 .row-ml::before { background: var(--ml); }
 .row-game::before { background: var(--game); }
+/* The arrow shows that the row is a link, also where there is no hover. */
+.row::after { content: '→'; content: '→' / ''; color: var(--faint); pointer-events: none; }
+
+/* Hover and keyboard focus: tint the row, slide the arrow and grow the bar to full height. */
+.row::before { transition: top 0.15s ease, bottom 0.15s ease; }
+.row::after { transition: transform 0.15s ease, color 0.15s ease; }
+.row h2 a::after { transition: background-color 0.15s ease; }
+@media (hover: hover) {
+  .row:hover::before { top: 0; bottom: 0; }
+  .row:hover::after { color: var(--heading); transform: translateX(4px); }
+  .row:hover h2 a::after { background: rgb(240 246 252 / 0.05); }
+}
+.row:has(a:focus-visible)::before { top: 0; bottom: 0; }
+.row:has(a:focus-visible)::after { color: var(--heading); transform: translateX(4px); }
+.row:has(a:focus-visible) h2 a::after, .row h2 a:active::after { background: rgb(240 246 252 / 0.05); }
+@media (prefers-reduced-motion: reduce) {
+  .row::before, .row::after, .row h2 a::after { transition: none; }
+}
 .empty { margin: 44px 0 0; padding: 18px 0; border-top: 1px solid var(--border); color: var(--muted); }
 
 /* Type label */
@@ -88,14 +108,16 @@ h1, h2, h3, h4 { color: var(--heading); line-height: 1.25; }
 
 /* Marks projects with a demo: after the title in the list, beside the type on the project page */
 .demo-tag { display: inline-block; padding: 1px 8px; background: var(--border-strong); border-radius: 4px; font-size: 12px; font-weight: 500; line-height: 1.5; color: var(--heading); }
-.row .demo-tag { margin-left: 10px; vertical-align: 2px; }
+/* Inline, with a non-breaking space before it, so it stays with the last word of the title. */
+.row .demo-tag { display: inline; margin-left: 5px; vertical-align: 2px; white-space: nowrap; }
 
 main { padding-bottom: 64px; }
 
 @media (max-width: 640px) {
   .wrap { padding: 0 18px; }
   .hero h1 { font-size: 28px; margin-top: 36px; }
-  .row { grid-template-columns: 1fr; gap: 2px; }
+  .row { grid-template-columns: 1fr; gap: 2px; padding-right: 32px; }
+  .row::after { position: absolute; right: 4px; top: calc(50% - 0.775em); }
   .row .kind { text-align: left; margin-top: 4px; }
 }
 
@@ -110,7 +132,7 @@ main { padding-bottom: 64px; }
 .facts dt { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); }
 .facts dd { margin: 0; color: var(--heading); font-weight: 500; font-size: 15px; }
 .demo { background: var(--surface); border: 1px solid var(--border-strong); border-radius: 8px; padding: 16px; margin: 0 0 8px; }
-.prose { max-width: 680px; }
+.prose :is(ul, ol) { padding-left: 24px; }
 .prose h2 { font-size: 18px; font-weight: 600; margin: 28px 0 6px; }
 .prose a { color: var(--accent); }
 .prose code { background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; font-size: 0.9em; }
@@ -119,7 +141,6 @@ main { padding-bottom: 64px; }
 .prose img { max-width: 100%; height: auto; }
 
 /* 404 */
-.not-found { max-width: 680px; }
 .not-found h1 { font-size: 32px; font-weight: 600; margin: 52px 0 12px; }
 .not-found a { color: var(--accent); }
 
