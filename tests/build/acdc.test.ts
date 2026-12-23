@@ -14,7 +14,7 @@ test('every image in the ACDC viewer is in the build', () => {
   }
 });
 
-test('the ACDC page says the results are saved, and is not labelled a live demo', () => {
+test('the ACDC page says the results are saved, and is not labelled a demo', () => {
   assert.match(html, /saved results/);
-  assert.doesNotMatch(html, /live demo/);
+  assert.doesNotMatch(html, /class="demo-tag"/);
 });

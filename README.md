@@ -77,7 +77,7 @@ The write-up, in Markdown.
 |---|---|---|
 | `title`, `summary` | Yes | Shown on the homepage and the project page |
 | `date` | Yes | `YYYY-MM-DD`; projects are listed newest first |
-| `types` | Yes | One or more of `ml`, `game` and `writeup` |
+| `types` | Yes | One or both of `ml` and `game` |
 | `problem`, `stack`, `result` | Yes | The key facts at the top of the project page |
 | `demo` | No | An `.astro` component in the same folder, shown above the write-up |
 | `repo` | No | Link to the project's source code |

@@ -1,6 +1,6 @@
 ---
 import TypeLabel from './TypeLabel.astro';
-import { FILTER_LABELS, formatMonth, typesPresent } from '../lib/projects.ts';
+import { filtersFor, formatMonth, primaryType } from '../lib/projects.ts';
 import type { ProjectData } from '../lib/schema.ts';
 
 interface Props {
@@ -8,29 +8,29 @@ interface Props {
   projects: { id: string; data: ProjectData }[];
 }
 const { projects } = Astro.props;
-const present = typesPresent(projects.map((p) => p.data));
+const filters = filtersFor(projects.map((p) => p.data));
 ---
 {projects.length === 0 ? (
   <p class="empty" id="projects">First projects coming soon.</p>
 ) : (
   <>
-    {present.length >= 2 && (
+    {filters.length > 0 && (
       <div class="filters" role="group" aria-label="Filter projects">
         <button type="button" data-filter="all" aria-pressed="true">All</button>
-        {present.map((t) => (
-          <button type="button" data-filter={t} aria-pressed="false">{FILTER_LABELS[t]}</button>
+        {filters.map((f) => (
+          <button type="button" data-filter={f.id} aria-pressed="false">{f.label}</button>
         ))}
       </div>
     )}
     <ul class="projects" id="projects">
       {projects.map(({ id, data }) => (
-        <li class="row" data-types={data.types.join(' ')}>
+        <li class={`row row-${primaryType(data.types)}`} data-filters={[...data.types, ...(data.demo ? ['demo'] : [])].join(' ')}>
           <span class="date">{formatMonth(data.date)}</span>
           <div>
-            <h2><a href={`/projects/${id}/`}>{data.title}</a></h2>
+            <h2><a href={`/projects/${id}/`}>{data.title}</a>{data.demo && <span class="demo-tag">Demo</span>}</h2>
             <p>{data.summary}</p>
           </div>
-          <TypeLabel types={data.types} hasDemo={Boolean(data.demo)} />
+          <TypeLabel types={data.types} />
         </li>
       ))}
     </ul>
@@ -46,8 +46,8 @@ const present = typesPresent(projects.map((p) => p.data));
       const filter = button.dataset.filter ?? 'all';
       for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
       for (const row of rows) {
-        const types = (row.dataset.types ?? '').split(' ');
-        row.hidden = filter !== 'all' && !types.includes(filter);
+        const matches = (row.dataset.filters ?? '').split(' ');
+        row.hidden = filter !== 'all' && !matches.includes(filter);
       }
     });
   }

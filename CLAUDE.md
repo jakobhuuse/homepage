@@ -59,8 +59,8 @@ first.
 Each project is `src/content/projects/<id>/index.mdx`; the folder name is the id and the URL
 (`/projects/<id>/`). The header schema is `src/lib/schema.ts`, and a bad header fails the build:
 
-- required: `title`, `summary` (one line), `date` (`YYYY-MM-DD`), `types` (one or more of `ml`,
-  `game`, `writeup`; the first sets the label colour), `problem`, `stack`, `result` (the three
+- required: `title`, `summary` (one line), `date` (`YYYY-MM-DD`), `types` (one or both of `ml`
+  and `game`; the first sets the entry's colour), `problem`, `stack`, `result` (the three
   fact boxes)
 - optional: `repo`, `tags`, `demo` (an `.astro` file in the folder), `draft` (hidden on the live
   site, shown in `pnpm dev`)
@@ -74,23 +74,28 @@ The three `example-*` projects are drafts kept as templates.
 
 ## Design
 
-Dark, editorial, information first. Colour has one job: showing project type.
+Dark, editorial, information first. Colour has two jobs: highlights and showing project type.
 
-- Colours (`src/styles/global.css`): `--bg #0d1117`, `--surface #161b22`, `--border #21262d`,
-  `--border-strong #30363d`, `--text #c9d1d9`, `--muted #8b949e`, `--faint #6e7681`,
-  `--heading #f0f6fc`; types `--ml #58a6ff` (blue), `--game #7ee787` (green),
-  `--writeup #d2a8ff` (purple). The CV link in the top bar is the only other accent (`--ml`).
+- Colours (`src/styles/global.css`) come from a palette: ink black `#0d1117`, alice blue
+  `#f0f6fc`, fresh sky `#4bb3e0`, lavender purple `#967bb6`, emerald `#50c878`, dim grey
+  `#707078`. The remaining neutrals are blends of ink black, dim grey and alice blue.
+- Types: `--ml` lavender purple, `--game` emerald, shown as a bar in the margin left of the entry in
+  the homepage list. Type labels are plain grey text.
+- Highlights use `--accent` (fresh sky): links in content, hover and the selected
+  filter. The top bar links, CV included, are only highlighted on hover.
 - Sans-serif system fonts, dark theme only, no cards. The homepage is a dated list:
   date | title + summary | type label.
 - Must work at 360 px wide with no horizontal scrolling (rows and fact boxes stack below 640 px).
-- Fixed copy: filters `All`, `ML`, `Games`, `Write-ups`; type labels `ML`, `Game`, `Write-up`
-  joined with ` · ` (plus `live demo`); fact boxes `Problem`, `Stack`, `Result`; back link
-  `← All projects`; empty state `First projects coming soon.`; top bar `Projects`,
-  `CV (PDF)`, `GitHub`, `LinkedIn`, `Email`.
+- Fixed copy: filters `All`, `ML`, `Games`, `Demos` (types show once two are listed, `Demos` once
+  some but not all projects have a demo); type labels `ML`, `Game` joined with ` · `; a `Demo`
+  tag after the title (in the list) or beside the type (on the project page); fact boxes
+  `Problem`, `Stack`, `Result`; back link `← All projects`; empty state
+  `First projects coming soon.`; top bar `Projects`, `CV (PDF)`, `GitHub`, `LinkedIn`, `Email`.
 - There is no About page: the homepage intro covers it. `public/_redirects` sends `/about/` home
   (Cloudflare applies it; `pnpm dev` does not).
 - Link previews use `public/og.png` (1200×630), built from `scripts/og-image.typ` with
-  `typst compile --ppi 72 scripts/og-image.typ public/og.png`.
+  `typst compile --root . --ppi 72 scripts/og-image.typ public/og.png` (it includes the logo from
+  `public/favicon.svg`, so rebuild it when the logo changes).
 
 ## Deployment
 

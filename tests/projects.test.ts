@@ -6,20 +6,13 @@ import {
   visible,
   newestFirst,
   typesPresent,
+  filtersFor,
   formatMonth,
   resolveDemo,
 } from '../src/lib/projects.ts';
 
 test('typeLabel joins types with a middle dot', () => {
-  assert.equal(typeLabel(['game', 'ml'], false), 'Game · ML');
-});
-
-test('typeLabel appends live demo', () => {
-  assert.equal(typeLabel(['ml'], true), 'ML · live demo');
-});
-
-test('typeLabel for a write-up', () => {
-  assert.equal(typeLabel(['writeup'], false), 'Write-up');
+  assert.equal(typeLabel(['game', 'ml']), 'Game · ML');
 });
 
 test('primaryType is the first type', () => {
@@ -45,8 +38,24 @@ test('newestFirst sorts by date descending without mutating', () => {
 });
 
 test('typesPresent returns types in canonical order', () => {
-  assert.deepEqual(typesPresent([{ types: ['writeup'] }, { types: ['game', 'ml'] }]), ['ml', 'game', 'writeup']);
+  assert.deepEqual(typesPresent([{ types: ['game'] }, { types: ['game', 'ml'] }]), ['ml', 'game']);
   assert.deepEqual(typesPresent([]), []);
+});
+
+test('filtersFor offers types only when there are at least two', () => {
+  assert.deepEqual(filtersFor([{ types: ['ml'] }, { types: ['game'] }]), [
+    { id: 'ml', label: 'ML' },
+    { id: 'game', label: 'Games' },
+  ]);
+  assert.deepEqual(filtersFor([{ types: ['ml'] }, { types: ['ml'] }]), []);
+  assert.deepEqual(filtersFor([]), []);
+});
+
+test('filtersFor offers demos when some projects, but not all, have one', () => {
+  const demos = { id: 'demo', label: 'Demos' };
+  assert.deepEqual(filtersFor([{ types: ['ml'], demo: 'Demo.astro' }, { types: ['ml'] }]), [demos]);
+  assert.deepEqual(filtersFor([{ types: ['ml'], demo: 'Demo.astro' }, { types: ['game'] }]).at(-1), demos);
+  assert.deepEqual(filtersFor([{ types: ['ml'], demo: 'Demo.astro' }]), []);
 });
 
 test('formatMonth uses UTC so date-only values do not shift', () => {
