@@ -1,4 +1,6 @@
 ---
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import '../styles/global.css';
 import TopBar from '../components/TopBar.astro';
 import { SITE } from '../site.config.ts';
@@ -8,7 +10,14 @@ interface Props {
   description?: string;
 }
 const { title, description = SITE.description } = Astro.props;
-const fullTitle = title === SITE.name ? title : `${title} · ${SITE.name}`;
+const isHome = title === SITE.name;
+const domain = new URL(SITE.url).hostname;
+const tabTitle = isHome ? domain : `${title} · ${domain}`;
+// Shared links keep the name, so people see whose site it is.
+const shareTitle = isHome ? SITE.name : `${title} · ${SITE.name}`;
+// Browsers hold on to old tab icons. A new address for each version makes them load the new one.
+const versioned = (file: string) =>
+  `/${file}?v=${createHash('sha256').update(readFileSync(`public/${file}`)).digest('hex').slice(0, 8)}`;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 ---
 <!doctype html>
@@ -16,10 +25,13 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>{fullTitle}</title>
+    {/* Safari before version 26 can't use SVG icons, so there is a PNG too. */}
+    <link rel="icon" href={versioned('icon.png')} type="image/png" sizes="180x180" />
+    <link rel="icon" href={versioned('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={versioned('icon.png')} />
+    <title>{tabTitle}</title>
     <meta name="description" content={description} />
-    <meta property="og:title" content={fullTitle} />
+    <meta property="og:title" content={shareTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     {canonical && <link rel="canonical" href={canonical} />}

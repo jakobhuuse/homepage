@@ -96,6 +96,10 @@ Dark, editorial, information first. Colour has two jobs: highlights and showing 
 - Link previews use `public/og.png` (1200×630), built from `scripts/og-image.typ` with
   `typst compile --root . --ppi 72 scripts/og-image.typ public/og.png` (it includes the logo from
   `public/favicon.svg`, so rebuild it when the logo changes).
+- `public/icon.png` is a PNG copy of `public/favicon.svg` for older Safari versions and Home
+  Screens. Rebuild it too: `typst compile --root . --ppi 72 scripts/icon.typ public/icon.png`.
+- Tab titles are `<project> · huuse.dev`, or `huuse.dev` on the homepage. Shared links (`og:title`)
+  use the name instead of the domain.
 
 ## Deployment
 
