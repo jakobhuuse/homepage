@@ -56,3 +56,13 @@ test('homepage shows the headline and intro, and the top bar has the email addre
   assert.ok(html.includes(`href="mailto:${SITE.email}"`), 'email link');
   assert.doesNotMatch(html, /href="\/about/);
 });
+
+test('the top bar and the browser tab icon show the same logo', () => {
+  const icon = readFileSync(new URL('../../dist/favicon.svg', import.meta.url), 'utf8');
+  const shape = icon.match(/<path[^>]*\sd="([^"]+)"/)?.[1];
+  assert.ok(shape, 'favicon has a logo shape');
+  const home = readPage('dist', '').match(/<a class="name"[\s\S]*?<\/a>/)?.[0] ?? '';
+  assert.ok(home.includes(`d="${shape}"`), 'logo in the top bar');
+  assert.match(home, /<svg[^>]*aria-hidden="true"/, 'logo is decorative: the link is named by the text');
+  assert.ok(home.includes(SITE.name), 'name stays next to the logo');
+});

@@ -2,7 +2,10 @@
 import { SITE } from '../site.config.ts';
 ---
 <header class="topbar">
-  <a class="name" href="/">{SITE.name}</a>
+  <a class="name" href="/">
+    {/* Same shape as public/favicon.svg, cropped to the letter. */}
+    <svg class="logo" viewBox="16 9.6 32 44.8" aria-hidden="true"><path fill="currentColor" d="M16 9.6L24 16.4V30L32 23.2L48 36.8V54.4H40V40.48L32 33.68L24 40.48V54.4H16Z" /></svg>{SITE.name}
+  </a>
   <nav aria-label="Main">
     <a href="/#projects">Projects</a>
     <a class="cv" href={SITE.cvPath}>CV (PDF)</a>

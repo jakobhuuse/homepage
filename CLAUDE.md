@@ -87,6 +87,8 @@ Dark, editorial, information first. Colour has one job: showing project type.
   joined with ` · ` (plus `live demo`); fact boxes `Problem`, `Stack`, `Result`; back link
   `← All projects`; empty state `First projects coming soon.`; top bar `Projects`,
   `CV (PDF)`, `GitHub`, `LinkedIn`, `Email`.
+- Logo: a small h with a house-shaped gap. `public/favicon.svg` (dark on `--ml` blue) and
+  `TopBar.astro` (heading colour, no blue) hold the same path; a build test checks that they match.
 - There is no About page: the homepage intro covers it. `public/_redirects` sends `/about/` home
   (Cloudflare applies it; `pnpm dev` does not).
 - Link previews use `public/og.png` (1200×630), built from `scripts/og-image.typ` with
