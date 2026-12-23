@@ -72,6 +72,13 @@ test('project rows show an arrow, and respond to the mouse and keyboard', () => 
   assert.match(css, /prefers-reduced-motion/);
 });
 
+test('the Demo tag never wraps onto a line of its own', () => {
+  const html = readPage('dist-drafts', '');
+  assert.match(html, /<\/a>(&nbsp;|\u00a0)<span class="demo-tag">/, 'a non-breaking space ties it to the title');
+  const css = readFileSync(new URL('../../src/styles/global.css', import.meta.url), 'utf8');
+  assert.match(css, /\.row \.demo-tag \{[^}]*display: inline;/, 'browsers may break the line before an inline-block');
+});
+
 test('homepage shows the headline and intro, and the top bar has the email address', () => {
   const html = readPage('dist', '');
   const text = html.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
