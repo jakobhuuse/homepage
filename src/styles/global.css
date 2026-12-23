@@ -69,18 +69,37 @@ h1, h2, h3, h4 { color: var(--heading); line-height: 1.25; }
 .projects { list-style: none; margin: 0; padding: 0; }
 .filters + .projects { margin-top: 0; }
 .hero + .projects { margin-top: 44px; }
-.row { position: relative; display: grid; grid-template-columns: 90px 1fr 130px; gap: 18px; padding: 18px 0; border-top: 1px solid var(--border); align-items: baseline; }
+.row { position: relative; display: grid; grid-template-columns: 90px 1fr 90px auto; gap: 18px; padding: 18px 0; border-top: 1px solid var(--border); align-items: baseline; }
 .row[hidden] { display: none; }
 .row .date { font-size: 13px; color: var(--faint); font-variant-numeric: tabular-nums; }
 .row h2 { margin: 0 0 4px; font-size: 18px; font-weight: 500; }
 .row h2 a { text-decoration: none; }
-.row h2 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+/* Stretches the title link over the whole row and into the margins. It also carries the hover tint. */
+.row h2 a::after { content: ''; position: absolute; inset: 0 -12px; }
 .row p { margin: 0; font-size: 14px; color: var(--muted); }
 .row .kind { text-align: right; }
 /* The bar sits in the page margin, so dates line up with the text above. */
 .row::before { content: ''; position: absolute; top: 18px; left: -12px; bottom: 18px; width: 3px; border-radius: 2px; }
 .row-ml::before { background: var(--ml); }
 .row-game::before { background: var(--game); }
+/* The arrow shows that the row is a link, also where there is no hover. */
+.row::after { content: '→'; content: '→' / ''; color: var(--faint); pointer-events: none; }
+
+/* Hover and keyboard focus: tint the row, slide the arrow and grow the bar to full height. */
+.row::before { transition: top 0.15s ease, bottom 0.15s ease; }
+.row::after { transition: transform 0.15s ease, color 0.15s ease; }
+.row h2 a::after { transition: background-color 0.15s ease; }
+@media (hover: hover) {
+  .row:hover::before { top: 0; bottom: 0; }
+  .row:hover::after { color: var(--heading); transform: translateX(4px); }
+  .row:hover h2 a::after { background: rgb(240 246 252 / 0.05); }
+}
+.row:has(a:focus-visible)::before { top: 0; bottom: 0; }
+.row:has(a:focus-visible)::after { color: var(--heading); transform: translateX(4px); }
+.row:has(a:focus-visible) h2 a::after, .row h2 a:active::after { background: rgb(240 246 252 / 0.05); }
+@media (prefers-reduced-motion: reduce) {
+  .row::before, .row::after, .row h2 a::after { transition: none; }
+}
 .empty { margin: 44px 0 0; padding: 18px 0; border-top: 1px solid var(--border); color: var(--muted); }
 
 /* Type label */
@@ -95,7 +114,8 @@ main { padding-bottom: 64px; }
 @media (max-width: 640px) {
   .wrap { padding: 0 18px; }
   .hero h1 { font-size: 28px; margin-top: 36px; }
-  .row { grid-template-columns: 1fr; gap: 2px; }
+  .row { grid-template-columns: 1fr; gap: 2px; padding-right: 32px; }
+  .row::after { position: absolute; right: 4px; top: calc(50% - 0.775em); }
   .row .kind { text-align: left; margin-top: 4px; }
 }
 

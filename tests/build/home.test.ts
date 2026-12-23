@@ -53,6 +53,25 @@ test('each project in the list is marked with its main type', () => {
   for (const [, classes, type] of rows) assert.equal(classes, `row row-${type}`);
 });
 
+test('the title link of each project covers its whole row', () => {
+  const css = readFileSync(new URL('../../src/styles/global.css', import.meta.url), 'utf8');
+  assert.match(css, /\.row \{[^}]*position: relative/, 'the row bounds the link');
+  const cover = css.match(/\.row h2 a::after \{([^}]*)\}/)?.[1] ?? '';
+  assert.match(cover, /content: ''/);
+  assert.match(cover, /position: absolute/);
+  assert.match(cover, /inset: 0/);
+});
+
+test('project rows show an arrow, and respond to the mouse and keyboard', () => {
+  const css = readFileSync(new URL('../../src/styles/global.css', import.meta.url), 'utf8');
+  const arrow = css.match(/\.row::after \{([^}]*)\}/)?.[1] ?? '';
+  assert.match(arrow, /content: '→'/);
+  assert.match(arrow, /pointer-events: none/, 'the arrow must not block the link under it');
+  assert.match(css, /\.row:hover h2 a::after/);
+  assert.match(css, /\.row:has\(a:focus-visible\) h2 a::after/);
+  assert.match(css, /prefers-reduced-motion/);
+});
+
 test('homepage shows the headline and intro, and the top bar has the email address', () => {
   const html = readPage('dist', '');
   const text = html.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');

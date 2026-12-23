@@ -82,9 +82,11 @@ Dark, editorial, information first. Colour has two jobs: highlights and showing 
 - Types: `--ml` lavender purple, `--game` emerald, shown as a bar in the margin left of the entry in
   the homepage list. Type labels are plain grey text.
 - Highlights use `--accent` (fresh sky): links in content, hover and the selected
-  filter. The top bar links, CV included, are only highlighted on hover.
+  filter. The top bar links, CV included, are only highlighted on hover. In the project list the
+  whole row is the link: an arrow on the right always shows it, and hover or keyboard focus tints
+  the row, slides the arrow and grows the type bar. The title doesn't turn blue.
 - Sans-serif system fonts, dark theme only, no cards. The homepage is a dated list:
-  date | title + summary | type label.
+  date | title + summary | type label | arrow.
 - Must work at 360 px wide with no horizontal scrolling (rows and fact boxes stack below 640 px).
 - Fixed copy: filters `All`, `ML`, `Games`, `Demos` (types show once two are listed, `Demos` once
   some but not all projects have a demo); type labels `ML`, `Game` joined with ` · `; a `Demo`
