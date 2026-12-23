@@ -87,6 +87,8 @@ Dark, editorial, information first. Colour has two jobs: highlights and showing 
   the row, slides the arrow and grows the type bar. The title doesn't turn blue.
 - Sans-serif system fonts, dark theme only, no cards. The homepage is a dated list:
   date | title + summary | type label | arrow.
+- One column (`--content`): the top bar, homepage intro, project list, fact boxes, write-up text and
+  viewers all fill it, so their edges line up. Don't give parts of a page their own `max-width`.
 - Must work at 360 px wide with no horizontal scrolling (rows and fact boxes stack below 640 px).
 - Fixed copy: filters `All`, `ML`, `Games`, `Demos` (types show once two are listed, `Demos` once
   some but not all projects have a demo); type labels `ML`, `Game` joined with ` · `; a `Demo`

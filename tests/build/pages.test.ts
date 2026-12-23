@@ -29,3 +29,11 @@ test('the CV downloads with the owner\'s name in the file name', () => {
   assert.equal(SITE.cvPath, '/Jakob-Huuse-CV-web.pdf');
   assert.ok(exists(`dist${SITE.cvPath}`), 'CV file is in the build');
 });
+
+test('text, fact boxes and viewer fill the same column on every page', () => {
+  const read = (path: string) => readFileSync(new URL(`../../src/${path}`, import.meta.url), 'utf8');
+  const css = read('styles/global.css');
+  assert.doesNotMatch(css, /\.(prose|hero|not-found)[^{}]*\{[^}]*max-width: \d+px/);
+  assert.doesNotMatch(read('content/projects/acdc/Viewer.astro'), /\.viewer \{[^}]*max-width/);
+  assert.match(css, /\.prose :is\(ul, ol\) \{[^}]*padding-left: 24px/);
+});
