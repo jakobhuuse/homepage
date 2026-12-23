@@ -87,7 +87,7 @@ h1, h2, h3, h4 { color: var(--heading); line-height: 1.25; }
 .kind { font-size: 12px; color: var(--muted); }
 
 /* Marks projects with a demo: after the title in the list, beside the type on the project page */
-.demo-tag { display: inline-block; padding: 1px 7px; border: 1px solid var(--border-strong); border-radius: 4px; font-size: 11px; font-weight: 400; line-height: 1.4; color: var(--muted); }
+.demo-tag { display: inline-block; padding: 1px 8px; background: var(--border-strong); border-radius: 4px; font-size: 12px; font-weight: 500; line-height: 1.5; color: var(--heading); }
 .row .demo-tag { margin-left: 10px; vertical-align: 2px; }
 
 main { padding-bottom: 64px; }

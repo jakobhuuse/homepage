@@ -94,7 +94,8 @@ Dark, editorial, information first. Colour has two jobs: highlights and showing 
 - There is no About page: the homepage intro covers it. `public/_redirects` sends `/about/` home
   (Cloudflare applies it; `pnpm dev` does not).
 - Link previews use `public/og.png` (1200×630), built from `scripts/og-image.typ` with
-  `typst compile --ppi 72 scripts/og-image.typ public/og.png`.
+  `typst compile --root . --ppi 72 scripts/og-image.typ public/og.png` (it includes the logo from
+  `public/favicon.svg`, so rebuild it when the logo changes).
 
 ## Deployment
 
