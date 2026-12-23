@@ -6,7 +6,7 @@ const valid = {
   title: 'A project',
   summary: 'One line.',
   date: '2026-12-01',
-  types: ['writeup'],
+  types: ['ml'],
   problem: 'p',
   stack: 's',
   result: 'r',
@@ -32,6 +32,7 @@ test('empty types fails', () => {
 
 test('unknown type fails', () => {
   assert.equal(projectSchema.safeParse({ ...valid, types: ['rl'] }).success, false);
+  assert.equal(projectSchema.safeParse({ ...valid, types: ['ml', 'writeup'] }).success, false);
 });
 
 test('repo must be a URL', () => {

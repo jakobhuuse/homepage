@@ -6,7 +6,7 @@ import { SITE } from '../../src/site.config.ts';
 
 test('project page has the fixed layout and no demo for a write-up', () => {
   const html = readPage('dist-drafts', 'projects/example-writeup');
-  for (const text of ['← All projects', 'Problem', 'Stack', 'Result', 'Write-up']) assert.ok(html.includes(text), text);
+  for (const text of ['← All projects', 'Problem', 'Stack', 'Result', '<span class="kind">ML</span>']) assert.ok(html.includes(text), text);
   assert.doesNotMatch(html, /class="demo"/);
 });
 

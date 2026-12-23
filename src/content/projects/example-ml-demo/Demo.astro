@@ -33,7 +33,7 @@
 
   function draw(model: Model) {
     const a = colour('--ml');
-    const b = colour('--writeup');
+    const b = colour('--game');
     const cell = canvas.width / GRID;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     for (let gy = 0; gy < GRID; gy++) {
@@ -70,7 +70,7 @@
       const p = predict(model, [toPlane(px), toPlane(py)]);
       const cls = p[0] > p[1] ? 0 : 1;
       ctx.fillStyle = colour('--heading');
-      ctx.strokeStyle = colour(cls === 0 ? '--ml' : '--writeup');
+      ctx.strokeStyle = colour(cls === 0 ? '--ml' : '--game');
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.arc(px, py, 6, 0, Math.PI * 2);

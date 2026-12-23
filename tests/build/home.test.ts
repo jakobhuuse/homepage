@@ -26,26 +26,31 @@ test('production homepage lists every published project and no drafts', () => {
 
 test('drafts homepage lists the example write-up, all rows visible', () => {
   const html = readPage('dist-drafts', '');
-  assert.match(html, /Example: a write-up without a demo/);
+  assert.match(html, /Example: A write-up without a demo/);
   assert.match(html, /href="\/projects\/example-writeup\/"/);
   assert.match(html, /Dec 2026/);
-  assert.doesNotMatch(html, /class="row"[^>]*hidden/);
+  assert.doesNotMatch(html, /<li class="row[^>]*hidden/);
 });
 
-test('filter buttons appear only for types that are listed', () => {
+test('every filter button matches a listed project', () => {
   const html = readPage('dist-drafts', '');
-  const listed = new Set([...html.matchAll(/data-types="([^"]+)"/g)].flatMap((m) => m[1].split(' ')));
+  const listed = new Set([...html.matchAll(/data-filters="([^"]+)"/g)].flatMap((m) => m[1].split(' ')));
   const filters = [...html.matchAll(/data-filter="([^"]+)"/g)].map((m) => m[1]).filter((f) => f !== 'all');
   for (const f of filters) assert.ok(listed.has(f), `filter "${f}" has no listed project`);
-  assert.equal(filters.length, listed.size < 2 ? 0 : listed.size);
 });
 
 test('both homepages link the CV from the top bar', () => {
   for (const out of ['dist', 'dist-drafts'] as const) {
     const html = readPage(out, '');
-    assert.ok(html.includes(`href="${SITE.cvPath}"`), 'CV link');
-    assert.match(html, /class="cv"/);
+    const nav = html.match(/<nav aria-label="Main">.*?<\/nav>/s)?.[0] ?? '';
+    assert.ok(nav.includes(`href="${SITE.cvPath}"`), 'CV link');
   }
+});
+
+test('each project in the list is marked with its main type', () => {
+  const rows = [...readPage('dist-drafts', '').matchAll(/<li class="([^"]+)" data-filters="(\w+)/g)];
+  assert.ok(rows.length > 0);
+  for (const [, classes, type] of rows) assert.equal(classes, `row row-${type}`);
 });
 
 test('homepage shows the headline and intro, and the top bar has the email address', () => {

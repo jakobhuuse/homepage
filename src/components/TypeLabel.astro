@@ -1,10 +1,9 @@
 ---
-import { primaryType, typeLabel, type ProjectType } from '../lib/projects.ts';
+import { typeLabel, type ProjectType } from '../lib/projects.ts';
 
 interface Props {
   types: ProjectType[];
-  hasDemo: boolean;
 }
-const { types, hasDemo } = Astro.props;
+const { types } = Astro.props;
 ---
-<span class={`kind kind-${primaryType(types)}`}>{typeLabel(types, hasDemo)}</span>
+<span class="kind">{typeLabel(types)}</span>

@@ -30,12 +30,13 @@ const Demo = data.demo ? (await demos[resolveDemo(Object.keys(demos), entry.id, 
     <h1>{data.title}</h1>
     <div class="meta">
       <span>{formatMonth(data.date)}</span>
-      <TypeLabel types={data.types} hasDemo={Boolean(data.demo)} />
+      <TypeLabel types={data.types} />
+      {data.demo && <span class="demo-tag">Demo</span>}
       {data.repo && <a class="repo" href={data.repo}>Source on GitHub ↗</a>}
     </div>
     <FactBoxes problem={data.problem} stack={data.stack} result={data.result} />
     {Demo && (
-      <section class="demo" aria-label="Live demo">
+      <section class="demo" aria-label="Demo">
         <Demo />
       </section>
     )}

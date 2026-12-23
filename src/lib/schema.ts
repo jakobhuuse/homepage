@@ -5,7 +5,7 @@ export const projectSchema = z.object({
   title: z.string().min(1),
   summary: z.string().min(1),
   date: z.coerce.date(),
-  types: z.array(z.enum(['ml', 'game', 'writeup'])).min(1),
+  types: z.array(z.enum(['ml', 'game'])).min(1),
   problem: z.string().min(1),
   stack: z.string().min(1),
   result: z.string().min(1),

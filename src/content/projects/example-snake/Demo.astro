@@ -50,7 +50,7 @@
     const cell = canvas.width / SIZE;
     ctx.fillStyle = colour('--bg');
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = colour('--writeup');
+    ctx.fillStyle = colour('--ml');
     ctx.fillRect(game.food.x * cell + 3, game.food.y * cell + 3, cell - 6, cell - 6);
     game.snake.forEach((p, i) => {
       ctx.fillStyle = i === 0 ? colour('--heading') : colour('--game');
